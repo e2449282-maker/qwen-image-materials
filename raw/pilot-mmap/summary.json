@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "success": 0,
+    "scheduled": 1,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  },
+  "steps": {
+    "success": 0,
+    "scheduled": 2,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  },
+  "quant": {
+    "success": 0,
+    "scheduled": 1,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  },
+  "combined": {
+    "success": 0,
+    "scheduled": 1,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  },
+  "memory": {
+    "success": 0,
+    "scheduled": 1,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  }
+}

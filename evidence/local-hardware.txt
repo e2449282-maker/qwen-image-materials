@@ -1,0 +1,19 @@
+Qwen-Image / 本机环境验证
+2026-11-23 17:14:31 +08:00
+
+Windows build
+10.0.26100.0
+CPU
+AMD Ryzen 9 7945HX with Radeon Graphics
+
+NVIDIA driver and board memory (MiB)
+name, driver_version, memory.total [MiB], memory.used [MiB], pstate, temperature.gpu
+NVIDIA GeForce RTX 4060 Laptop GPU, 566.26, 8188 MiB, 1486 MiB, P8, 49
+
+stable-diffusion.cpp --list-devices
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from D:\cxdownload\计组期末课设\.work\sd-vulkan\ggml-vulkan.dll
+load_backend: loaded CPU backend from D:\cxdownload\计组期末课设\.work\sd-vulkan\ggml-cpu-cascadelake.dll
+Vulkan0	NVIDIA GeForce RTX 4060 Laptop GPU
+CPU	AMD Ryzen 9 7945HX with Radeon Graphics        

@@ -1,0 +1,14 @@
+{
+  "os": "Windows-11-10.0.26100-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 566.26, 8188 MiB",
+  "backend": "vulkan0",
+  "monitor_interval_ms": 200,
+  "suite_sha256": "69b482526d99c4717879472cb9cb29fb358635e23ddc27efe458536525ab9e99",
+  "scheduled_runs": [
+    "r01-still-life-steps",
+    "r01-still-life-quant",
+    "r01-still-life-combined",
+    "r01-still-life-memory"
+  ]
+}

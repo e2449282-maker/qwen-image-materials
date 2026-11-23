@@ -1,0 +1,21 @@
+{
+  "id": "pilot-disk-q2-8",
+  "case": "still-life",
+  "config": "combined",
+  "seed": 4217,
+  "width": 384,
+  "height": 384,
+  "steps": 8,
+  "max_vram_gib": 5,
+  "weight": "q2",
+  "wall_s": null,
+  "board_peak_mib": null,
+  "gpu_samples_during_run": 0,
+  "denoise_s": 87.17,
+  "conditioning_s": 4.895,
+  "decode_s": 1.64,
+  "exit_code": 0,
+  "error": null,
+  "started_utc": "单次试跑 / engine log",
+  "image_sha256": "2844a6f048e99b5e0a3d0a3904d52a80775a9b17cb6150831b2151cc35bcdce3"
+}

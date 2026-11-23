@@ -1,0 +1,6 @@
+﻿config,case,seed,weight,steps,max_vram_gib,wall_s,denoise_s,conditioning_s,decode_s,board_idle_mib,board_peak_mib,gpu_samples_during_run,images_per_min,source,image_sha256
+baseline,still-life,4217,q3,20,5,1093.0415,1083.94,5.768,1.21,2793,7869,5092,0.054893,sweep/r01-still-life-baseline,556959be7531ab25c9e055c191b144105f896ac4ef1d2bda86a84abd1f096aea
+steps,still-life,4217,q3,8,5,179.3262,170.58,5.47,1.18,2539,7637,844,0.334586,ablation/r01-still-life-steps,a9cdefabfdb527cf92bd712fc553c80bbe9192a832694ff7f480b785f6b7e350
+quant,still-life,4217,q2,20,5,242.532,232.96,6.817,0.69,2460,6924,1163,0.24739,ablation/r01-still-life-quant,b45aeec96d7939f2899e3c35a563f9d373cceec5646ecd28c1406bbc97e9ba22
+combined,still-life,4217,q2,8,5,109.7992,99.97,6.597,0.72,2473,6900,529,0.546452,ablation/r01-still-life-combined,d4a183339576c6c866c0642f01df9177444acdc49aa493c0a852a2eb4e8385e2
+memory,still-life,4217,q2,8,3.5,146.8957,136.87,5.734,2.21,2473,6254,706,0.408453,ablation/r01-still-life-memory,f9d0d41345914c800f9915ebe2b4913c5ae4cd9aa6da427afa631490d504b3fa

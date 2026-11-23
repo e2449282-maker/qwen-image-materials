@@ -1,0 +1,11 @@
+{
+  "baseline": {
+    "success": 1,
+    "scheduled": 1,
+    "wall_median_s": 1093.0415,
+    "wall_min_s": 1093.0415,
+    "wall_max_s": 1093.0415,
+    "images_per_min_sequential": 0.054892700780345485,
+    "board_peak_median_mib": 7869
+  }
+}

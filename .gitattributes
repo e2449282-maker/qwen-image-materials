@@ -1,0 +1,4 @@
+# Preserve captured streams and their original line endings.
+raw/**/*.log -text -diff
+raw/**/*.csv -text -diff
+evidence/local-hardware.txt -text -diff
