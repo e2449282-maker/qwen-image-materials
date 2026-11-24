@@ -1,0 +1,26 @@
+{
+  "still-life": {
+    "summary": "五种配置都生成了三件指定物体。B 的红杯位于蓝瓶右侧，其余配置的红杯在左侧，柠檬均在前景。",
+    "baseline": {"checks":[1,1,1,0,1]},
+    "steps": {"checks":[1,1,1,1,1]},
+    "quant": {"checks":[1,1,1,1,1]},
+    "combined": {"checks":[1,1,1,1,1]},
+    "memory": {"checks":[1,1,1,1,1]}
+  },
+  "sign": {
+    "summary": "五种配置均写出 BREAD。玻璃门、暖色室内以及门两侧的盆栽清晰可辨，门框和植被形状有所变化。",
+    "baseline": {"checks":[1,1,1,1,1]},
+    "steps": {"checks":[1,1,1,1,1]},
+    "quant": {"checks":[1,1,1,1,1]},
+    "combined": {"checks":[1,1,1,1,1]},
+    "memory": {"checks":[1,1,1,1,1]}
+  },
+  "landscape": {
+    "summary": "五张成功原图均含雪山、蓝湖、倒影、右岸木屋和浅橙色晨光。B 与 S 的木屋较大。M 原图来自同参数补跑。",
+    "baseline": {"checks":[1,1,1,1,1]},
+    "steps": {"checks":[1,1,1,1,1]},
+    "quant": {"checks":[1,1,1,1,1]},
+    "combined": {"checks":[1,1,1,1,1]},
+    "memory": {"checks":[1,1,1,1,1]}
+  }
+}

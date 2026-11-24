@@ -1,0 +1,8 @@
+{
+  "captured_utc": "2026-11-24T02:20:46.278Z",
+  "file": "taskmgr-rtx4060-live.jpg",
+  "window_title": "任务管理器",
+  "window_app": "process:C:\\Windows\\System32\\Taskmgr.exe",
+  "source": "Windows.Graphics.Capture via sky",
+  "sha256": "9d0b16911b4877d35b6eb8ee6ac64d8ef553d3b976eaf4f804655d901a0d4023"
+}

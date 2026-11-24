@@ -2,5 +2,6 @@
 raw/**/*.log -text -diff
 raw/**/*.csv -text -diff
 evidence/local-hardware.txt -text -diff
+evidence/wddm-sd-cli-*.csv -text -diff
 *.pdf binary
 *.pptx binary

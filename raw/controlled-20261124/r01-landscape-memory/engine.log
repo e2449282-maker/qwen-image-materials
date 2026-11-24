@@ -1,0 +1,266 @@
+[V] version: stable-diffusion.cpp version unknown, commit 0d71f96 --- main.cpp:602
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from D:\cxdownload\计组期末课设\.work\sd-vulkan\ggml-vulkan.dll
+load_backend: loaded CPU backend from D:\cxdownload\计组期末课设\.work\sd-vulkan\ggml-cpu-cascadelake.dll
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    AVX512 = 1 |    AVX512_VNNI = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:603
+[V] parse '.work\models\Qwen_Image-Q2_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=1933, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[I] Detected model family: Qwen Image (Qwen_Image-Q2_K.gguf) --- generation.cpp:113
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=1933, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:421
+[V] qwen_image: num_layers = 60, zero_cond_t = false --- qwen_image.hpp:57
+[I] flash attention auto: Vulkan0 -> on (Vulkan NVIDIA RTX) --- flash_attn.cpp:82
+[I] conv2d direct auto: Vulkan0 -> on (probe: im2col 0.239 ms, direct 0.181 ms) --- conv_direct.cpp:83
+[I] conv3d direct auto: Vulkan0 -> on (probe: im2col 0.327 ms, direct 0.257 ms) --- conv_direct.cpp:83
+[I] Diffusion model weights: 6735.20 MiB --- model_runtime.cpp:483
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=339, metadata_kv_count=34 --- gguf_reader_ext.h:225
+[V] llm: num_layers = 28, vocab_size = 152064, hidden_size = 3584, intermediate_size = 18944 --- llm.hpp:464
+[W] no vision weights detected, vision disabled --- llm.hpp:466
+[I] Conditioner model weights: 2898.55 MiB --- model_runtime.cpp:483
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen_Image-VAE.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] Wan VAE convolution type: 3D --- wan_vae.hpp:1328
+[I] VAE weights: 242.10 MiB --- model_runtime.cpp:483
+[V] auto-fit plan: 3 models, 4 phases --- run_plan.cpp:73
+[V]   Vulkan0: available weight/compute budget 3584.00 MiB --- run_plan.cpp:75
+[V]   load_dit: 6735.20 MiB params -> disk --- run_plan.cpp:79
+[V]   load_text_encoder: 2898.55 MiB params -> disk --- run_plan.cpp:79
+[V]   load_vae: 242.10 MiB params -> disk --- run_plan.cpp:79
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:91
+[V]   phase sample: load_dit --- run_plan.cpp:91
+[V]   phase vae_decode: load_vae --- run_plan.cpp:91
+[V] parse '<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nA watercolor illustration of snowy mountains reflected in a quiet blue lake, with a small wooden cabin on the right shore and a pale orange sunrise. Wide serene composition.<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n', 1], ['A watercolor illustration of snowy mountains reflected in a quiet blue lake, with a small wooden cabin on the right shore and a pale orange sunrise. Wide serene composition.', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- conditioner.hpp:2264
+[V] split prompt "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n" to 34 tokens ["<|im_start|>", "system", "Ċ", "Describe", "Ġthe", "Ġimage", "Ġby", "Ġdetailing", "Ġthe", "Ġcolor", ",", "Ġshape", ",", "Ġsize", ",", "Ġtexture", ",", "Ġquantity", ",", "Ġtext", ",", "Ġspatial", "Ġrelationships", "Ġof", "Ġthe", "Ġobjects", "Ġand", "Ġbackground", ":", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A watercolor illustration of snowy mountains reflected in a quiet blue lake, with a small wooden cabin on the right shore and a pale orange sunrise. Wide serene composition." to 33 tokens ["A", "Ġwater", "color", "Ġillustration", "Ġof", "Ġsnowy", "Ġmountains", "Ġreflected", "Ġin", "Ġa", "Ġquiet", "Ġblue", "Ġlake", ",", "Ġwith", "Ġa", "Ġsmall", "Ġwooden", "Ġcabin", "Ġon", "Ġthe", "Ġright", "Ġshore", "Ġand", "Ġa", "Ġpale", "Ġorange", "Ġsunrise", ".", "ĠWide", "Ġserene", "Ġcomposition", ".", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen2.5vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 338/339 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf --- model_loader.cpp:1184
+  |######                                            |  35/338 - 180.24MB/s[K  |######                                            |  40/338 - 436.17MB/s[K  |##########                                        |  64/338 - 515.42MB/s[K  |###########                                       |  71/338 - 498.51MB/s[K  |############                                      |  77/338 - 487.84MB/s[K  |############                                      |  79/338 - 591.81MB/s[K  |###############                                   | 101/338 - 603.97MB/s[K  |###################                               | 123/338 - 646.88MB/s[K  |#######################                           | 150/338 - 663.58MB/s[K  |#######################                           | 150/338 - 597.12MB/s[K  |#######################                           | 153/338 - 560.14MB/s[K  |############################                      | 186/338 - 607.10MB/s[K  |##############################                    | 202/338 - 620.53MB/s[K  |##############################                    | 202/338 - 576.14MB/s[K  |##################################                | 224/338 - 590.35MB/s[K  |#####################################             | 248/338 - 612.91MB/s[K  |#########################################         | 274/338 - 634.35MB/s[K  |#############################################     | 301/338 - 661.50MB/s[K  |################################################# | 326/338 - 676.74MB/s[K  |##################################################| 338/338 - 722.11MB/s[K
+[I] loading tensors completed, taking 4.01s (read: 2.26s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 1.61s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (2898.55 MB, 338 tensors, 4 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[V] qwen2.5vl compute buffer size: 12.40 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:751
+[V] qwen2.5vl compute buffer size: 0.02 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:751
+[I] computing condition graph completed, taking 4179 ms --- conditioner.hpp:3420
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:129
+[V] free compute buffer: 12.40 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.02 MB(RAM) on CPU --- compute_workspace.cpp:317
+[V] parse '<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- conditioner.hpp:2264
+[V] split prompt "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n" to 34 tokens ["<|im_start|>", "system", "Ċ", "Describe", "Ġthe", "Ġimage", "Ġby", "Ġdetailing", "Ġthe", "Ġcolor", ",", "Ġshape", ",", "Ġsize", ",", "Ġtexture", ",", "Ġquantity", ",", "Ġtext", ",", "Ġspatial", "Ġrelationships", "Ġof", "Ġthe", "Ġobjects", "Ġand", "Ġbackground", ":", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen2.5vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:1034
+[I] loading 338/339 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf --- model_loader.cpp:1184
+  |#######                                           |  47/338 - 1014.72MB/s[K  |##########                                        |  62/338 - 885.32MB/s[K  |#############                                     |  84/338 - 816.18MB/s[K  |###############                                   |  95/338 - 798.21MB/s[K  |###############                                   |  95/338 - 639.20MB/s[K  |##################                                | 118/338 - 830.32MB/s[K  |#####################                             | 139/338 - 846.44MB/s[K  |############################                      | 184/338 - 910.17MB/s[K  |###################################               | 234/338 - 1021.41MB/s[K  |#########################################         | 272/338 -   1.05GB/s[K  |################################################  | 320/338 -   1.12GB/s[K  |##################################################| 338/338 -   1.18GB/s[K
+[I] loading tensors completed, taking 2.41s (read: 1.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 1.19s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (2898.55 MB, 338 tensors, 4 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[V] qwen2.5vl compute buffer size: 6.71 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:751
+[V] qwen2.5vl compute buffer size: 0.01 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:751
+[I] computing condition graph completed, taking 2972 ms --- conditioner.hpp:3420
+[V] conditioning cache stored (2/4) --- conditioning_cache.h:129
+[V] free compute buffer: 6.71 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.01 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1132
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:60
+[V] qwen_image build cached graph cut plan done (taking 15 ms) --- ggml_graph_cut.cpp:1034
+[V] qwen_image using 62 segments --- execution_engine.cpp:587
+[I] loading 5/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 5/5 - 106.53MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.01s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers ( 21.41 MB, 5 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[V] free compute buffer: 7.93 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.66 MB(RAM) on CPU --- compute_workspace.cpp:317
+[I] loading 36/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 36/36 - 902.35MB/s[K
+[I] loading tensors completed, taking 0.22s (read: 0.14s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (202.13 MB, 36 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 542.47MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[V] DGL unloaded idle text_encoder --- context.cpp:48
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.04s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.02s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 542.47MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 539.77MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[I] loading 32/1933 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf --- model_loader.cpp:1184
+  |##################################################| 32/32 - 537.10MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.07s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.01s) --- model_loader.cpp:1456
+[V] model manager prepared params backend buffers (108.49 MB, 32 tensors, 1 blocks, VRAM) on Vulkan0 --- model_manager.cpp:672
+[E] RAM graph capacity exceeded. Requested 5235776 bytes, 0 bytes available, 0 bytes resident --- model_manager.cpp:1307
+[E] qwen_image segment 48/62 (qwen_image.transformer_blocks.46) failed during workspace preparation --- execution_engine.cpp:606
+[V] free compute buffer: 83.49 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:317
+[V] free compute buffer: 0.60 MB(RAM) on CPU --- compute_workspace.cpp:317
+[E] generate failed: line 59, column 14: diffusion output shape [] does not match input [48, 48, 16, 1] --- main.cpp:815
