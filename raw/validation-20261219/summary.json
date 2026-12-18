@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "success": 1,
+    "scheduled": 1,
+    "wall_median_s": 328.799,
+    "wall_min_s": 328.799,
+    "wall_max_s": 328.799,
+    "images_per_min_sequential": 0.18248230681966796,
+    "board_peak_median_mib": 6407
+  },
+  "combined": {
+    "success": 0,
+    "scheduled": 1,
+    "wall_median_s": null,
+    "wall_min_s": null,
+    "wall_max_s": null,
+    "images_per_min_sequential": null,
+    "board_peak_median_mib": null
+  },
+  "memory": {
+    "success": 1,
+    "scheduled": 1,
+    "wall_median_s": 154.2735,
+    "wall_min_s": 154.2735,
+    "wall_max_s": 154.2735,
+    "images_per_min_sequential": 0.38891967836342595,
+    "board_peak_median_mib": 5225
+  }
+}

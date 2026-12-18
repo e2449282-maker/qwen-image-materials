@@ -1,0 +1,10 @@
+{
+  "policy": "latency",
+  "attempts": [
+    "attempt-01-combined",
+    "attempt-02-memory"
+  ],
+  "total_inference_wall_s": 176.7972,
+  "success": true,
+  "image": "attempt-02-memory/image.png"
+}

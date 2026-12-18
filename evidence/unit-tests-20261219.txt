@@ -1,0 +1,12 @@
+test_asset_verification_rejects_corruption_and_missing_files (test_benchmark.BenchmarkTests.test_asset_verification_rejects_corruption_and_missing_files) ... ok
+test_controlled_ablation (test_benchmark.BenchmarkTests.test_controlled_ablation) ... ok
+test_extract_phases (test_benchmark.BenchmarkTests.test_extract_phases) ... ok
+test_failed_runs_are_counted_but_excluded_from_metrics (test_benchmark.BenchmarkTests.test_failed_runs_are_counted_but_excluded_from_metrics) ... ok
+test_fallback_only_after_capacity_failure (test_benchmark.BenchmarkTests.test_fallback_only_after_capacity_failure) ... ok
+test_png_dimensions_and_invalid_header (test_benchmark.BenchmarkTests.test_png_dimensions_and_invalid_header) ... ok
+test_schedule_covers_every_pair_and_rotates_order (test_benchmark.BenchmarkTests.test_schedule_covers_every_pair_and_rotates_order) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.033s
+
+OK

@@ -17,6 +17,7 @@ Add a short model-specific note describing a lower-memory starting resolution, d
 - Tested the relevant flags with the Windows Vulkan x64 release at `0d71f96`, on a GeForce RTX 4060 Laptop GPU with 8188 MiB of board memory.
 - Generated a 384 × 384 PNG using the original Qwen Image Q3_K_S diffusion GGUF, Qwen2.5-VL 7B text encoder, and matching VAE with `--backend vulkan0 --params-backend disk --max-vram 5 --disable-prefetch`.
 - Checked the relative documentation link and confirmed the options with `sd-cli --help`.
+- On a separate December replay, the 5 GiB budget encountered host RAM capacity errors while the 3.5 GiB budget completed the same Q2_K 8-step workload. The managed budget is not a guarantee against host memory exhaustion.
 
 ## 审阅与发布
 
@@ -27,4 +28,4 @@ git -C qwen-image-core log -1 pr/qwen-image-low-memory
 git -C qwen-image-core diff master-1117-0d71f96 pr/qwen-image-low-memory -- docs/models/qwen_image.md
 ```
 
-从个人 GitHub fork 发布候选分支后，向上游 `master` 创建 PR，按上游要求启用维护者编辑。课程资料仓库更新实际 PR 链接、日期与评审记录。
+从个人 GitHub fork 发布候选分支后，向上游 `master` 创建 PR，按上游要求启用维护者编辑。提交前还应以当前上游分支检查改动是否已存在或发生冲突。课程资料仓库更新实际 PR 链接、日期与评审记录。
