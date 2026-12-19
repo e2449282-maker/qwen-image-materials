@@ -1,0 +1,684 @@
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 4060 Laptop GPU (NVIDIA) | uma: 0 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: KHR_coopmat
+load_backend: loaded Vulkan backend from D:\cxdownload\计组期末课设\.work\sd-1260\ggml-vulkan.dll
+load_backend: loaded CPU backend from D:\cxdownload\计组期末课设\.work\sd-1260\ggml-cpu-cascadelake.dll
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen_Image-Q2_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=1933, metadata_kv_count=3 --- gguf_reader_ext.h:225
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] qwen_image: num_layers = 60, zero_cond_t = false --- qwen_image.hpp:57
+[I] flash attention auto: Vulkan0 -> on (Vulkan NVIDIA RTX) --- flash_attn.cpp:89
+[I] conv2d direct auto: Vulkan0 -> on (probe: im2col 0.318 ms, direct 0.234 ms) --- conv_direct.cpp:83
+[I] conv3d direct auto: Vulkan0 -> on (probe: im2col 0.375 ms, direct 0.305 ms) --- conv_direct.cpp:83
+[I] Diffusion model weights: 6735.20 MiB --- model_runtime.cpp:506
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=339, metadata_kv_count=34 --- gguf_reader_ext.h:225
+[V] llm: num_layers = 28, vocab_size = 152064, hidden_size = 3584, intermediate_size = 18944 --- llm.hpp:464
+[W] no vision weights detected, vision disabled --- llm.hpp:466
+[I] Conditioner model weights: 2898.55 MiB --- model_runtime.cpp:506
+[V] parse 'D:\cxdownload\计组期末课设\.work\models\Qwen_Image-VAE.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] Wan VAE convolution type: 3D --- wan_vae.hpp:1328
+[I] VAE weights: 242.10 MiB --- model_runtime.cpp:506
+[V] auto-fit plan: 3 models, 4 phases, 1578.00 MiB RAM for weights --- run_plan.cpp:77
+[V]   Vulkan0: available weight/compute budget 3584.00 MiB --- run_plan.cpp:79
+[V]   load_dit: 6735.20 MiB params, compute Vulkan0, params disk --- run_plan.cpp:85
+[V]   load_text_encoder: 2898.55 MiB params, compute Vulkan0, params disk --- run_plan.cpp:85
+[V]   load_vae: 242.10 MiB params, compute Vulkan0, params disk --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] parse '<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\nProduct photograph on a light wooden desk. A red ceramic mug stands to the left of a blue glass bottle. A single yellow lemon lies in front. Soft daylight, simple gray background.<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n', 1], ['Product photograph on a light wooden desk. A red ceramic mug stands to the left of a blue glass bottle. A single yellow lemon lies in front. Soft daylight, simple gray background.', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n" to 34 tokens ["<|im_start|>", "system", "Ċ", "Describe", "Ġthe", "Ġimage", "Ġby", "Ġdetailing", "Ġthe", "Ġcolor", ",", "Ġshape", ",", "Ġsize", ",", "Ġtexture", ",", "Ġquantity", ",", "Ġtext", ",", "Ġspatial", "Ġrelationships", "Ġof", "Ġthe", "Ġobjects", "Ġand", "Ġbackground", ":", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "Product photograph on a light wooden desk. A red ceramic mug stands to the left of a blue glass bottle. A single yellow lemon lies in front. Soft daylight, simple gray background." to 37 tokens ["Product", "Ġphotograph", "Ġon", "Ġa", "Ġlight", "Ġwooden", "Ġdesk", ".", "ĠA", "Ġred", "Ġceramic", "Ġmug", "Ġstands", "Ġto", "Ġthe", "Ġleft", "Ġof", "Ġa", "Ġblue", "Ġglass", "Ġbottle", ".", "ĠA", "Ġsingle", "Ġyellow", "Ġlemon", "Ġlies", "Ġin", "Ġfront", ".", "ĠSoft", "Ġdaylight", ",", "Ġsimple", "Ġgray", "Ġbackground", ".", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen2.5vl build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:695
+[I] loading 338/339 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf --- model_loader.cpp:1256
+
+  |######                                            |  35/338 - 180.24MB/s[K
+  |######                                            |  39/338 - 367.87MB/s[K
+  |#########                                         |  60/338 - 498.76MB/s[K
+  |###########                                       |  71/338 - 470.42MB/s[K
+  |############                                      |  77/338 - 488.33MB/s[K
+  |###############                                   |  98/338 - 673.51MB/s[K
+  |##################                                | 116/338 - 653.66MB/s[K
+  |#####################                             | 140/338 - 690.88MB/s[K
+  |######################                            | 148/338 - 651.03MB/s[K
+  |###########################                       | 176/338 - 695.31MB/s[K
+  |##############################                    | 200/338 - 718.57MB/s[K
+  |##################################                | 227/338 - 740.44MB/s[K
+  |######################################            | 254/338 - 769.32MB/s[K
+  |###########################################       | 286/338 - 804.54MB/s[K
+  |###############################################   | 312/338 - 816.29MB/s[K
+[I] loading tensors completed, taking 3.27s (read: 2.12s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 1.06s) --- model_loader.cpp:1520
+  |##################################################| 338/338 - 886.95MB/s[K
+[V] weight residency prepared params backend buffers (2898.55 MB, 338 tensors, 4 blocks, VRAM) on Vulkan0 --- residency.cpp:397
+[V] qwen2.5vl compute buffer size: 0.02 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:972
+[V] qwen2.5vl compute buffer size: 13.09 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:972
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 13.09 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:400
+[V] free compute buffer: 0.02 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] weight residency released 1020.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 832.41 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 1017.90 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 27.84 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[I] encode_prompt completed in 3.60 s --- executor.cpp:22
+[V] parse '<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>system\nDescribe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n" to 34 tokens ["<|im_start|>", "system", "Ċ", "Describe", "Ġthe", "Ġimage", "Ġby", "Ġdetailing", "Ġthe", "Ġcolor", ",", "Ġshape", ",", "Ġsize", ",", "Ġtexture", ",", "Ġquantity", ",", "Ġtext", ",", "Ġspatial", "Ġrelationships", "Ġof", "Ġthe", "Ġobjects", "Ġand", "Ġbackground", ":", "<|im_end|>", "Ċ", "<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen2.5vl build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:695
+[I] loading 338/339 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen2.5-VL-7B-Instruct.Q3_K_S.gguf --- model_loader.cpp:1256
+
+  |######                                            |  34/338 - 314.91MB/s[K
+  |#######                                           |  44/338 - 508.55MB/s[K
+  |#########                                         |  60/338 - 498.76MB/s[K
+  |###########                                       |  71/338 - 561.24MB/s[K
+  |##############                                    |  89/338 - 528.12MB/s[K
+  |###############                                   |  96/338 - 717.90MB/s[K
+  |###################                               | 126/338 - 701.41MB/s[K
+  |######################                            | 146/338 - 742.93MB/s[K
+  |########################                          | 157/338 - 688.54MB/s[K
+  |###########################                       | 176/338 - 717.80MB/s[K
+  |##############################                    | 200/338 - 718.89MB/s[K
+  |###################################               | 236/338 - 777.94MB/s[K
+  |########################################          | 264/338 - 795.89MB/s[K
+  |############################################      | 296/338 - 836.97MB/s[K
+  |################################################# | 328/338 - 866.82MB/s[K
+  |##################################################| 338/338 - 902.97MB/s[K
+[I] loading tensors completed, taking 3.21s (read: 1.99s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 1.10s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (2898.55 MB, 338 tensors, 4 blocks, VRAM) on Vulkan0 --- residency.cpp:397
+[V] qwen2.5vl compute buffer size: 0.01 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:972
+[V] qwen2.5vl compute buffer size: 6.71 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:972
+[V] conditioning cache stored (2/4) --- conditioning_cache.h:131
+[V] free compute buffer: 6.71 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:400
+[V] free compute buffer: 0.01 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] weight residency released 1020.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 832.41 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 1017.90 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 27.84 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[I] encode_prompt completed in 3.55 s --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1131
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:59
+[V] qwen_image build cached graph cut plan done (taking 14 ms) --- ggml_graph_cut.cpp:695
+[V] free compute buffer: 8.04 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:400
+[V] free compute buffer: 0.71 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] qwen_image compute buffer size: 83.68 MB(VRAM) on Vulkan0 (peak across 62 segments) --- execution_engine.cpp:972
+[V] qwen_image compute buffer size: 0.71 MB(RAM) on CPU (peak across 62 segments) --- execution_engine.cpp:972
+[V] qwen_image segmented execution (first graph, 62 segments), 6689.57 MiB read from model files, 6689.57 MiB uploaded --- run_events.cpp:61
+[V] qwen_image build cached graph cut plan done (taking 12 ms) --- ggml_graph_cut.cpp:695
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] qwen_image compute buffer size: 83.68 MB(VRAM) on Vulkan0 (peak across 62 segments) --- execution_engine.cpp:972
+[V] qwen_image compute buffer size: 0.60 MB(RAM) on CPU (peak across 62 segments) --- execution_engine.cpp:972
+
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] qwen_image compute buffer size: 83.68 MB(VRAM) on Vulkan0 (peak across 62 segments) --- execution_engine.cpp:972
+[V] qwen_image compute buffer size: 0.71 MB(RAM) on CPU (peak across 62 segments) --- execution_engine.cpp:972
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |======>                                           | 1/8 -  22.89s/it - ETA 02:40[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |============>                                     | 2/8 -  15.95s/it - ETA 01:56[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |==================>                               | 3/8 -  15.82s/it - ETA 01:31[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |=========================>                        | 4/8 -  15.96s/it - ETA 01:10[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |===============================>                  | 5/8 -  15.82s/it - ETA 00:51[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |=====================================>            | 6/8 -  16.08s/it - ETA 00:34[K
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+  |===========================================>      | 7/8 -  16.19s/it - ETA 00:16[K
+  |==================================================| 8/8 -  16.12s/it[K
+[V] free compute buffer: 83.68 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:400
+[V] free compute buffer: 0.71 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] weight residency released 21.41 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 108.49 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 136.97 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 202.13 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[V] weight residency released 36.40 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[I] sample completed in 134.99 s --- executor.cpp:22
+[V] wan_vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:695
+[I] loading 104/194 tensors from D:\cxdownload\计组期末课设\.work\models\Qwen_Image-VAE.safetensors --- model_loader.cpp:1256
+
+  |##############################################    |  95/104 - 376.47MB/s[K
+  |##################################################| 104/104 - 339.36MB/s[K
+[I] loading tensors completed, taking 0.40s (read: 0.09s, memcpy: 0.00s, convert: 0.08s, copy_to_backend: 0.04s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (136.46 MB, 104 tensors, 1 blocks, VRAM) on Vulkan0 --- residency.cpp:397
+[V] wan_vae compute buffer size: 325.69 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:972
+[V] wan_vae compute buffer size: 0.14 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:972
+[V] free compute buffer: 325.69 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:400
+[V] free compute buffer: 0.14 MB(RAM) on CPU --- compute_workspace.cpp:400
+[V] weight residency released 136.46 MiB of weights from Vulkan0; they reload from the model file --- residency_reclaim.cpp:566
+[I] vae_decode completed in 979.99 ms --- executor.cpp:22
+[I] DGL execution completed in 144.42 s --- executor.cpp:22
+[I] output_path: qwen-image-materials/raw/upstream-4aaf34b/dgl.png --- dgl.cpp:383
+[V] Result: dict, tensors: 1 --- dgl.cpp:387
+[V]   output_path --- dgl.cpp:389

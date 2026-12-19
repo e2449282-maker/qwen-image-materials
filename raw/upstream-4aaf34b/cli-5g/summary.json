@@ -1,0 +1,11 @@
+{
+  "combined": {
+    "success": 1,
+    "scheduled": 1,
+    "wall_median_s": 97.6958,
+    "wall_min_s": 97.6958,
+    "wall_max_s": 97.6958,
+    "images_per_min_sequential": 0.614151273647383,
+    "board_peak_median_mib": 6730
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "memory": {
+    "success": 1,
+    "scheduled": 1,
+    "wall_median_s": 143.933,
+    "wall_min_s": 143.933,
+    "wall_max_s": 143.933,
+    "images_per_min_sequential": 0.41686062265081675,
+    "board_peak_median_mib": 5246
+  }
+}
