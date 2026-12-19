@@ -4,7 +4,7 @@
 
 代码见[课程分支与复现指南](https://github.com/e2449282-maker/stable-diffusion.cpp/tree/course/qwen-image-benchmark/benchmarks/qwen_image)。正式实测使用[上游 Vulkan 发行版 0d71f96](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1117-0d71f96)。课程分支合入了后续上游更新，严格复测请使用上述发行版及 [assets.json](https://github.com/e2449282-maker/stable-diffusion.cpp/blob/course/qwen-image-benchmark/benchmarks/qwen_image/assets.json) 指定的文件。
 
-两仓库在本机开发时使用 Git 作者名 `lbx`。课程改动可从[基准与测试](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/1ec2a4f03e9548d138b67de412fb739d914b4316)、[资产校验与自动回退](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/f371544ca923e1b480cf2a39d17e3495f262068d)及[资料提交历史](https://github.com/e2449282-maker/qwen-image-materials/commits/main/)复核。
+两仓库早期提交沿用本机作者名 `lbx`，本轮新增提交使用 GitHub 账号 `e2449282-maker` 的 noreply 地址。未改写原提交。课程改动可从[基准与测试](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/1ec2a4f03e9548d138b67de412fb739d914b4316)、[资产校验与自动回退](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/f371544ca923e1b480cf2a39d17e3495f262068d)及[资料提交历史](https://github.com/e2449282-maker/qwen-image-materials/commits/main/)复核。
 
 | 材料 | 位置 |
 |---|---|
@@ -17,10 +17,11 @@
 | 正式批次统计与图表 | [analysis](analysis/) |
 | 权重与许可 | [SOURCES.md](SOURCES.md) |
 | 决策与实验日志 | [LAB-NOTES.md](LAB-NOTES.md) |
-| 上游改动说明 | [PR-DRAFT.md](PR-DRAFT.md) |
+| 新版独立复测 | [DGL 与 CLI 三张图、日志及像素复核](raw/upstream-4aaf34b/) |
+| 上游候选（未提交） | [PR-DRAFT.md](PR-DRAFT.md) |
 | 12 月复测 | [跨日期控制复测](raw/validation-20261219/) / [同参重试](raw/validation-retry-20261219/) |
 | 容量错误自动回退 | [真实部署日志及 PNG](raw/deployment-20261219/) |
-| 资产与测试 | [五项资产校验](evidence/asset-verification-20261219.json) / [七项测试](evidence/unit-tests-20261219.txt) |
+| 资产与测试 | [五项资产校验](evidence/asset-verification-20261219.json) / [报告定稿时七项测试](evidence/unit-tests-20261219.txt) / [后续十二项核心测试](evidence/unit-tests-4aaf34b.txt) |
 
 正式批次为 `raw/controlled-20261124`。每个测量目录保留 `run.json`、`gpu.csv`、`engine.log`，成功运行另附 `image.png`。Task Manager 原生截图取自正式运行期间。11 月 23 日的自制查看器回看图属于诊断阶段资料。
 
@@ -31,12 +32,18 @@
 ```powershell
 git clone --branch course/qwen-image-benchmark https://github.com/e2449282-maker/stable-diffusion.cpp.git qwen-image-core
 git clone https://github.com/e2449282-maker/qwen-image-materials.git
-python -m unittest discover -s qwen-image-core/benchmarks/qwen_image -v
 python -m pip install Pillow
-python qwen-image-materials/tools/analyze_experiment.py qwen-image-materials/raw/controlled-20261124 recheck --retry qwen-image-materials/raw/controlled-retry-20261124
+python -m unittest discover -s qwen-image-core/benchmarks/qwen_image -v
+python -m unittest discover -s qwen-image-materials/tools -p test_verify_archive.py -v
+python qwen-image-materials/tools/verify_archive.py
+python qwen-image-materials/tools/check_upstream.py
 ```
 
-应看到七项测试通过及 15/15 张 PNG 校验成功。重新出图时，按核心仓库指引把原始发行包、解压的运行环境及模型分别放入两个仓库同级的 `.work/binaries`、`.work/sd-vulkan`、`.work/models`，再执行报告第 3.9 节命令。
+当前核心测试 12 项、归档异常测试 4 项。主实验复核预期为 16 次尝试，首次 14 项成功、1 项失败，同参补跑后得到 15 张有效原图。脚本按工作负载重建命令，核对引擎和采样记录，在临时目录重算 summary.json 与 runs.csv 并比较内容。新版独立复核预期为三张图 RGB 一致，CLI 墙钟比为 1.473 倍，整卡峰值差为 +1484 MiB。两组数据分别统计。
+
+后续验证的脚本、测试和说明使用 AI 辅助编写，并在本机用归档复算及 GPU 新实测验证。报告所列七项测试反映定稿时版本。补充验证未改动报告原始数据和结论。
+
+重新出图时，按核心仓库指引把原始发行包、解压的运行环境及模型分别放入两个仓库同级的 `.work/binaries`、`.work/sd-vulkan`、`.work/models`，再执行报告第 3.9 节命令。
 
 ## 重建分析与答辩材料
 
