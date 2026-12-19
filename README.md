@@ -21,7 +21,7 @@
 | 上游候选（未提交） | [PR-DRAFT.md](PR-DRAFT.md) |
 | 12 月复测 | [跨日期控制复测](raw/validation-20261219/) / [同参重试](raw/validation-retry-20261219/) |
 | 容量错误自动回退 | [真实部署日志及 PNG](raw/deployment-20261219/) |
-| 资产与测试 | [五项资产校验](evidence/asset-verification-20261219.json) / [报告定稿时七项测试](evidence/unit-tests-20261219.txt) / [后续十二项核心测试](evidence/unit-tests-4aaf34b.txt) |
+| 资产与测试 | [五项资产校验](evidence/asset-verification-20261219.json) / [初版七项测试](evidence/unit-tests-20261219.txt) / [当前十二项核心测试](evidence/unit-tests-4aaf34b.txt) |
 
 正式批次为 `raw/controlled-20261124`。每个测量目录保留 `run.json`、`gpu.csv`、`engine.log`，成功运行另附 `image.png`。Task Manager 原生截图取自正式运行期间。11 月 23 日的自制查看器回看图属于诊断阶段资料。
 
@@ -41,7 +41,7 @@ python qwen-image-materials/tools/check_upstream.py
 
 当前核心测试 12 项、归档异常测试 4 项。主实验复核预期为 16 次尝试，首次 14 项成功、1 项失败，同参补跑后得到 15 张有效原图。脚本按工作负载重建命令，核对引擎和采样记录，在临时目录重算 summary.json 与 runs.csv 并比较内容。新版独立复核预期为三张图 RGB 一致，CLI 墙钟比为 1.473 倍，整卡峰值差为 +1484 MiB。两组数据分别统计。
 
-后续验证的脚本、测试和说明使用 AI 辅助编写，并在本机用归档复算及 GPU 新实测验证。报告所列七项测试反映定稿时版本。补充验证未改动报告原始数据和结论。
+后续验证的脚本、测试和说明使用 AI 辅助编写，并在本机用归档复算及 GPU 新实测验证。新版报告共 30 页。第 26–27 页列出新版磁盘权重加载实验及显存轨迹，第 28 页为复核命令与结论，第 29 页说明 AI 使用情况，第 30 页保留正式批次逐次记录。
 
 重新出图时，按核心仓库指引把原始发行包、解压的运行环境及模型分别放入两个仓库同级的 `.work/binaries`、`.work/sd-vulkan`、`.work/models`，再执行报告第 3.9 节命令。
 
@@ -53,7 +53,8 @@ python qwen-image-materials/tools/check_upstream.py
 python tools/analyze_experiment.py raw/controlled-20261124 analysis --retry raw/controlled-retry-20261124
 python tools/plot_experiment.py analysis raw evidence analysis/charts
 python tools/plot_final_analysis.py analysis/summary.json analysis/charts
+python tools/plot_upstream_memory.py
 python tools/build_submission.py analysis analysis/charts --output .generated
 ```
 
-生成脚本将统计内容和答辩材料写入 `.generated`。最终报告的可编辑源文件为 Word 六章模板版，含 11 月 26 日交互复现截图、12 月真实控制复测与自动回退证据、课程模型及 AI 使用说明。提交用 PDF 由该 Word 文件导出。
+生成脚本将统计内容和答辩材料写入 `.generated`。最终报告的可编辑源文件为 Word 六章模板版，含 11 月 26 日交互复现截图、12 月控制复测与自动回退证据、课程模型、新版 DGL 与 CLI 对比及 AI 使用说明。提交用 PDF 由该 Word 文件导出。
