@@ -2,6 +2,10 @@
 
 已向 leejet/stable-diffusion.cpp 的 master 提交 [PR #2709](https://github.com/leejet/stable-diffusion.cpp/pull/2709)。GitHub 显示的[文件差异](https://github.com/leejet/stable-diffusion.cpp/pull/2709/files)仅涉及 docs/models/qwen_image.md，新增 26 行。实际提交为 [1f2bbe2](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/1f2bbe23c38b196edfc5c8c1d233ddc01da2215c)。文件名沿用早期草稿路径，以下正文按提交时内容存档。
 
+## 维护者反馈与结论
+
+2026 年 12 月 24 日，[维护者关闭了提案](https://github.com/leejet/stable-diffusion.cpp/pull/2709#issuecomment-8034350245)，未合并。引擎会结合当前可用内存和后续权重使用情况动态决定驻留位置，必要时回退至磁盘。将逐组件指定放置位置写成通用建议容易让读者误以为需要手工干预。因此本项目只把显式指定的放置方式作为可控实验条件，并保留原始 PR 内容供审阅。
+
 ## 验证与评审
 
 - [组件放置实验及原始记录](PLACEMENT.md)包括 12 次 CLI 运行和一次混合 DGL 验证，输出像素均与全磁盘 DGL 参考图一致。
