@@ -1,12 +1,14 @@
-# Qwen Image 上游候选审阅稿
+# Qwen Image 上游贡献记录
 
-本地候选 `73b6b8a`，基于 `43c763e`。只改 `docs/models/qwen_image.md`，尚未推送候选分支或创建 PR。
+已向 leejet/stable-diffusion.cpp 的 master 提交 [PR #2709](https://github.com/leejet/stable-diffusion.cpp/pull/2709)。GitHub 显示的[文件差异](https://github.com/leejet/stable-diffusion.cpp/pull/2709/files)仅涉及 docs/models/qwen_image.md，新增 26 行。实际提交为 [1f2bbe2](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/1f2bbe23c38b196edfc5c8c1d233ddc01da2215c)。文件名沿用早期草稿路径，以下正文按提交时内容存档。
 
-## 标题
+## 验证与评审
 
-docs: explain per-component weight placement for Qwen Image
+- [组件放置实验及原始记录](PLACEMENT.md)包括 12 次 CLI 运行和一次混合 DGL 验证，输出像素均与全磁盘 DGL 参考图一致。
+- [自动化检查](https://github.com/leejet/stable-diffusion.cpp/pull/2709/checks)与[评审记录](https://github.com/leejet/stable-diffusion.cpp/pull/2709#issuecomment-8023681894)可在 GitHub 查看。首次核对时 CodeRabbit 检查通过，PR 状态为 Open。是否合并以上游页面为准。
+- 上游文档与个人 Fork 在起始版本内容相同。为避免带入额外的工作流变动，发布分支基于个人 Fork 主分支，已核对提交内容与审阅稿一致。
 
-## 英文正文
+## docs: explain per-component weight placement for Qwen Image
 
 ## Summary
 
@@ -29,16 +31,4 @@ The original Q8_0 examples were inspected only. No Web UI or runtime changes.
 
 ## Checklist
 
-- [ ] I have read and confirmed this PR follows the [contribution guidelines](https://github.com/leejet/stable-diffusion.cpp/blob/master/CONTRIBUTING.md).
-
----
-
-## 本人审阅提示（不属于英文正文）
-
-上游要求本人理解 AI 辅助改动后再确认。请对照[组件实验与原始数据](PLACEMENT.md)、[上游模板](https://github.com/leejet/stable-diffusion.cpp/blob/43c763e/dgl-templates/qwen_image/qwen-image-txt2img.dgl)和[权重驻留说明](https://github.com/leejet/stable-diffusion.cpp/blob/43c763e/docs/guides/backend.md#weight-residency)审阅。脚本与数据仅在课程仓库，候选只包含用户文档。发布前再检查最新 master、同类 PR 和冲突，并允许维护者编辑。
-
-```powershell
-git -C qwen-image-core log --oneline 43c763e..pr/qwen-image-weight-residency
-git -C qwen-image-core diff --check 43c763e...pr/qwen-image-weight-residency
-git -C qwen-image-core diff 43c763e...pr/qwen-image-weight-residency -- docs/models/qwen_image.md
-```
+- [x] I have read and confirmed this PR follows the [contribution guidelines](https://github.com/leejet/stable-diffusion.cpp/blob/master/CONTRIBUTING.md).

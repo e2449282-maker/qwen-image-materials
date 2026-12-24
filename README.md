@@ -21,7 +21,7 @@
 | 权重与许可 | [SOURCES.md](SOURCES.md) |
 | 决策与实验日志 | [LAB-NOTES.md](LAB-NOTES.md) |
 | 新版独立复测 | [DGL 与 CLI 三张图、日志及像素复核](raw/upstream-4aaf34b/) |
-| 上游候选（未提交） | [PR-DRAFT.md](PR-DRAFT.md) |
+| 上游 PR | [PR #2709](https://github.com/leejet/stable-diffusion.cpp/pull/2709) · [提交正文与评审记录](PR-DRAFT.md) |
 | 12 月复测 | [跨日期控制复测](raw/validation-20261219/) / [同参重试](raw/validation-retry-20261219/) |
 | 容量错误自动回退 | [真实部署日志及 PNG](raw/deployment-20261219/) |
 | 资产与测试 | [五项资产校验](evidence/asset-verification-20261219.json) / [初版七项测试](evidence/unit-tests-20261219.txt) / [旧版十二项核心测试](evidence/unit-tests-4aaf34b.txt) / [最新 24 项测试](evidence/placement-tests.txt) |
