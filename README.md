@@ -1,10 +1,14 @@
 # Qwen-Image 单机优化课程设计资料
 
-**本次提交请使用下表中的 32 页报告。** 先前报告保留供历史核对。
+**个人项目 · [提交版 PDF](Qwen-Image-课程项目报告-提交版.pdf) · [可编辑 Word](Qwen-Image-课程项目报告-提交版.docx)**
 
-本项目在 RTX 4060 Laptop GPU 上部署原版 Qwen-Image，比较扩散权重量化、Euler 采样步数和显存预算。三个场景的配对加速比中位数为 3.38 倍。将管理预算从 5 调到 3.5 GiB 后，整卡峰值差中位数为 −1469 MiB，耗时差中位数为 +57.17 秒。
+报告共 32 页。第 7–10 页记录本机 GPU、提示词输入和成图过程。第 16–22 页给出五组性能数据和 15 张成图对照，第 28–30 页给出权重放置实验和离线复核命令，第 32 页列出正式批次的逐次记录。其余版本仅作历史存档。
+
+本项目在 RTX 4060 Laptop GPU 上部署原版 Qwen-Image，比较扩散权重量化、Euler 采样步数和显存预算。从 Q3_K_S、20 步切换到 Q2_K、8 步后，三个场景的配对加速比中位数为 3.38 倍。各场景每种配置仅有一个有效样本。将管理预算从 5 调到 3.5 GiB 后，整卡峰值差中位数为 −1469 MiB，耗时差中位数为 +57.17 秒。
 
 代码见[课程分支与复现指南](https://github.com/e2449282-maker/stable-diffusion.cpp/tree/course/qwen-image-benchmark/benchmarks/qwen_image)。正式实测使用[上游 Vulkan 发行版 0d71f96](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1117-0d71f96)。课程分支合入了后续上游更新，严格复测请使用上述发行版及 [assets.json](https://github.com/e2449282-maker/stable-diffusion.cpp/blob/course/qwen-image-benchmark/benchmarks/qwen_image/assets.json) 指定的文件。
+
+正式版使用上游预编译包。Windows 的编译器、Vulkan SDK 及 CMake 参数见 [0d71f96 的构建流程](https://github.com/leejet/stable-diffusion.cpp/blob/0d71f963af9c94941f4a67e8ea145935651dd756/.github/workflows/build.yml)，可在文件内查找 `windows-latest-cmake`。本机复核覆盖发行包与四份权重的 SHA-256 校验，未自行编译该发行包。
 
 两仓库早期提交沿用本机作者名 `lbx`，本轮新增提交使用 GitHub 账号 `e2449282-maker` 的 noreply 地址。未改写原提交。课程改动可从[基准与测试](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/1ec2a4f03e9548d138b67de412fb739d914b4316)、[资产校验与自动回退](https://github.com/e2449282-maker/stable-diffusion.cpp/commit/f371544ca923e1b480cf2a39d17e3495f262068d)及[资料提交历史](https://github.com/e2449282-maker/qwen-image-materials/commits/main/)复核。
 
