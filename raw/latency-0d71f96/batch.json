@@ -1,0 +1,47 @@
+{
+  "suite_sha256": "69b482526d99c4717879472cb9cb29fb358635e23ddc27efe458536525ab9e99",
+  "cli_sha256": "a37e8805324f9a509ea23b8fbf0c5d285e8b53f0ef3d6e0539a5ecebe257189d",
+  "backend": "vulkan0",
+  "monitor_interval_ms": 200,
+  "profiles": [
+    {
+      "id": "baseline",
+      "weight": "q3",
+      "steps": 20,
+      "max_vram": 5
+    },
+    {
+      "id": "combined",
+      "weight": "q2",
+      "steps": 8,
+      "max_vram": 5
+    },
+    {
+      "id": "preview",
+      "weight": "q2",
+      "steps": 6,
+      "max_vram": 5
+    }
+  ],
+  "warmup": "warmup",
+  "scheduled_runs": [
+    "r01-still-life-baseline",
+    "r01-still-life-combined",
+    "r01-still-life-preview",
+    "r02-still-life-preview",
+    "r02-still-life-combined",
+    "r02-still-life-baseline",
+    "r01-sign-combined",
+    "r01-sign-preview",
+    "r01-sign-baseline",
+    "r02-sign-baseline",
+    "r02-sign-preview",
+    "r02-sign-combined",
+    "r01-landscape-preview",
+    "r01-landscape-baseline",
+    "r01-landscape-combined",
+    "r02-landscape-combined",
+    "r02-landscape-baseline",
+    "r02-landscape-preview"
+  ]
+}

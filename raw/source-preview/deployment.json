@@ -1,0 +1,10 @@
+{
+  "policy": "preview",
+  "initial_placement": "disk",
+  "attempts": [
+    "attempt-01-preview"
+  ],
+  "total_inference_wall_s": 83.6293,
+  "success": true,
+  "image": "attempt-01-preview/image.png"
+}

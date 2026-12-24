@@ -1,0 +1,22 @@
+{
+  "source_tree": "df90a07",
+  "engine_source": "4aaf34b",
+  "ggml": "a89401226452b21f201c7f45eeed700d84748422",
+  "cli_sha256": "f1cbb994af159c3adf8e912e9b2e43333551d090f11eb1db88d98e352a77c8e8",
+  "build_script_lf_sha256": "cc114c9a1e28ab7f3039b4a8200d26ae174c87a37a51a54cf7bf24d16c4fbc48",
+  "cmake_options": [
+    "CMAKE_BUILD_TYPE:STRING=Release",
+    "CMAKE_CXX_FLAGS:STRING=/bigobj /EHsc",
+    "GGML_NATIVE:BOOL=OFF",
+    "SD_VULKAN:BOOL=ON",
+    "SD_WEBM:BOOL=OFF",
+    "SD_WEBP:BOOL=OFF"
+  ],
+  "vulkan": "Vulkan0\tNVIDIA GeForce RTX 4060 Laptop GPU",
+  "wall_s": 83.6293,
+  "board_mib": 7332,
+  "gpu_samples": 398,
+  "file_sha256": "4e8d88dc30dd9dfda0de71999b35da3e7708a772fbea1966c5a93cb97d37fc5d",
+  "rgb_sha256": "478bab47b2f9e23999fe46f9eed54a22e9d5f0566611bb201f1aef58d75e1d88",
+  "reference_rgb_sha256": "478bab47b2f9e23999fe46f9eed54a22e9d5f0566611bb201f1aef58d75e1d88"
+}

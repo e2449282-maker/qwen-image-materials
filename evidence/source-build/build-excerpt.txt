@@ -1,0 +1,21 @@
+-- Use Vulkan as backend stable-diffusion
+-- Vulkan found
+-- Including Vulkan backend
+-- Configuring done (3.6s)
+-- Generating done (0.3s)
+-- Build files have been written to: D:/cxdownload/计组期末课设/.work/compile/build
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(280): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(289): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(297): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(320): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(329): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-cpu\tiled\tiled-kernel.cpp(337): warning C4068: 未知的杂注“GCC”
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-vulkan\ggml-vulkan.cpp(3897): warning C4003: 类函数宏的调用“IM2COL”参数不足
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-vulkan\ggml-vulkan.cpp(4174): warning C4003: 类函数宏的调用“CREATE_CONVS”参数不足
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-vulkan\ggml-vulkan.cpp(6861): warning C4319: “~”: 将“_Ty”扩展到更大的“uint64_t”时为零
+D:\cxdownload\计组期末课设\.work\compile\src\ggml\src\ggml-vulkan\ggml-vulkan.cpp(11435): warning C4319: “~”: 将“uint32_t”扩展到更大的“size_t”时为零
+D:\visual studio\VC\Tools\MSVC\14.50.35717\include\utility(274): warning C4244: “初始化”: 从“_Ty”转换到“_Ty2”，可能丢失数据
+[610/611] Linking CXX executable bin\sd-cli.exe
+ggml_vulkan: Found 1 Vulkan devices:
+Vulkan0	NVIDIA GeForce RTX 4060 Laptop GPU
+CPU	AMD Ryzen 9 7945HX with Radeon Graphics

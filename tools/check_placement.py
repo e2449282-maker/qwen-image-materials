@@ -38,17 +38,20 @@ def rgb(path):
         return hashlib.sha256(im.convert("RGB").tobytes()).hexdigest()
 
 
-def verify(folder, mode, suite, digest):
+def verify(folder, mode, suite, digest, case_id="still-life", prefetch=False):
     row = analysis.read_json(folder / "run.json")
     require(row["placement"] == mode and row["exit_code"] == 0 and not row["error"],
             f"Failed or mislabeled run: {folder}")
     argv = row["command"]
     target = PureWindowsPath("qwen-image-materials/raw", folder.parent.name, folder.name, "image.png")
-    expected = placement_command(argv[0], PureWindowsPath(".work/models"), suite, target, mode)
+    expected = placement_command(argv[0], PureWindowsPath(".work/models"), suite, target,
+                                 mode, case_id, prefetch)
     require(argv == expected and PureWindowsPath(argv[0]).name == "sd-cli.exe",
             f"Changed workload: {folder}")
     log = (folder / "engine.log").read_text(encoding="utf-8", errors="replace")
     require("commit 4aaf34b" in log and "Vulkan0" in log, f"Unexpected backend: {folder}")
+    if prefetch:
+        require("model prefetch: queued" in log, f"No prefetch event: {folder}")
     phases = benchmark.phase_times(log)
     require(all(v is not None and row[k] == v for k, v in phases.items()),
             f"Timing mismatch: {folder}")

@@ -1,0 +1,9 @@
+{
+  "cli_sha256": "a37e8805324f9a509ea23b8fbf0c5d285e8b53f0ef3d6e0539a5ecebe257189d",
+  "suite_sha256": "69b482526d99c4717879472cb9cb29fb358635e23ddc27efe458536525ab9e99",
+  "backend": "vulkan0",
+  "monitor_interval_ms": 200,
+  "scheduled_runs": [
+    "r01-landscape-baseline"
+  ]
+}

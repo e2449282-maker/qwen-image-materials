@@ -1,0 +1,165 @@
+{
+  "cases": {
+    "still-life": {
+      "rgb": "2089b4b64214d06a3555ca7415bc9934af00518b9f2160ec756b1f3d36d6da2f",
+      "runs": [
+        {
+          "id": "still-life-1-stream",
+          "mode": "mixed",
+          "wall_s": 106.06846,
+          "sample_s": 96.51,
+          "working_mib": 4460.77734375,
+          "private_mib": 8086.33984375,
+          "board_mib": 7331,
+          "host_n": 502,
+          "gpu_n": 506
+        },
+        {
+          "id": "still-life-2-disk",
+          "mode": "disk",
+          "wall_s": 97.9351,
+          "sample_s": 89.98,
+          "working_mib": 1875.19140625,
+          "private_mib": 5778.39453125,
+          "board_mib": 7315,
+          "host_n": 465,
+          "gpu_n": 467
+        },
+        {
+          "id": "still-life-3-disk",
+          "mode": "disk",
+          "wall_s": 98.78825,
+          "sample_s": 90.67,
+          "working_mib": 1794.85546875,
+          "private_mib": 5780.2890625,
+          "board_mib": 7315,
+          "host_n": 470,
+          "gpu_n": 471
+        },
+        {
+          "id": "still-life-4-stream",
+          "mode": "mixed",
+          "wall_s": 102.00241,
+          "sample_s": 92.96,
+          "working_mib": 5171.2421875,
+          "private_mib": 7172.7109375,
+          "board_mib": 7333,
+          "host_n": 484,
+          "gpu_n": 486
+        }
+      ]
+    },
+    "sign": {
+      "rgb": "ffd7ba0ac683d621ff350ca9b765203a1f16077b64968b617336a65c6871b0bc",
+      "runs": [
+        {
+          "id": "sign-1-disk",
+          "mode": "disk",
+          "wall_s": 98.32924,
+          "sample_s": 90.69,
+          "working_mib": 2177.6640625,
+          "private_mib": 5763.65625,
+          "board_mib": 7315,
+          "host_n": 467,
+          "gpu_n": 469
+        },
+        {
+          "id": "sign-2-stream",
+          "mode": "mixed",
+          "wall_s": 93.88899,
+          "sample_s": 85.01,
+          "working_mib": 6164.75,
+          "private_mib": 7175.078125,
+          "board_mib": 7332,
+          "host_n": 444,
+          "gpu_n": 448
+        },
+        {
+          "id": "sign-3-stream",
+          "mode": "mixed",
+          "wall_s": 93.54783,
+          "sample_s": 84.71,
+          "working_mib": 6208.6015625,
+          "private_mib": 7175.6953125,
+          "board_mib": 7214,
+          "host_n": 445,
+          "gpu_n": 447
+        },
+        {
+          "id": "sign-4-disk",
+          "mode": "disk",
+          "wall_s": 96.948,
+          "sample_s": 89.45,
+          "working_mib": 2073.4921875,
+          "private_mib": 5768.77734375,
+          "board_mib": 7198,
+          "host_n": 461,
+          "gpu_n": 462
+        }
+      ]
+    },
+    "landscape": {
+      "rgb": "5a22c3ec57ae8ca5c1eea346c7b1346935a06b51185ac4fa0743c7a36c8d0387",
+      "runs": [
+        {
+          "id": "landscape-1-stream",
+          "mode": "mixed",
+          "wall_s": 93.20249,
+          "sample_s": 83.89,
+          "working_mib": 6021.1484375,
+          "private_mib": 7147.36328125,
+          "board_mib": 7217,
+          "host_n": 443,
+          "gpu_n": 445
+        },
+        {
+          "id": "landscape-2-disk",
+          "mode": "disk",
+          "wall_s": 96.88137,
+          "sample_s": 89.36,
+          "working_mib": 1916.18359375,
+          "private_mib": 5769.0546875,
+          "board_mib": 7199,
+          "host_n": 461,
+          "gpu_n": 461
+        },
+        {
+          "id": "landscape-3-disk",
+          "mode": "disk",
+          "wall_s": 97.67261,
+          "sample_s": 89.28,
+          "working_mib": 2089.78515625,
+          "private_mib": 5770.1875,
+          "board_mib": 7199,
+          "host_n": 463,
+          "gpu_n": 466
+        },
+        {
+          "id": "landscape-4-stream",
+          "mode": "mixed",
+          "wall_s": 112.78379,
+          "sample_s": 103.37,
+          "working_mib": 5510.26953125,
+          "private_mib": 7158.82421875,
+          "board_mib": 7360,
+          "host_n": 536,
+          "gpu_n": 539
+        }
+      ]
+    }
+  },
+  "paired": {
+    "ratios": [
+      0.9233197125705418,
+      0.9684893719667996,
+      1.0472925526198544,
+      1.0363468612794118,
+      1.0394719068127902,
+      0.8660163840920757
+    ],
+    "median": 1.0024181166231056,
+    "wins": 3,
+    "saved_s": 0.093004999999998,
+    "board_delta_mib": 17.5
+  }
+}

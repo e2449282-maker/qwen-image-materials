@@ -1,0 +1,222 @@
+{
+  "replaced_after_failure": [
+    "r01-landscape-baseline"
+  ],
+  "profiles": {
+    "baseline": {
+      "success": 6,
+      "scheduled": 6,
+      "wall_median_s": 322.4083,
+      "wall_min_s": 315.0262,
+      "wall_max_s": 324.8171,
+      "images_per_min_sequential": 0.1866442071470733,
+      "board_peak_median_mib": 7309.0
+    },
+    "combined": {
+      "success": 6,
+      "scheduled": 6,
+      "wall_median_s": 95.49765,
+      "wall_min_s": 94.8897,
+      "wall_max_s": 97.2926,
+      "images_per_min_sequential": 0.6268856633686677,
+      "board_peak_median_mib": 7323.0
+    },
+    "preview": {
+      "success": 6,
+      "scheduled": 6,
+      "wall_median_s": 76.51365,
+      "wall_min_s": 75.0269,
+      "wall_max_s": 77.3791,
+      "images_per_min_sequential": 0.7849692346571767,
+      "board_peak_median_mib": 7317.5
+    }
+  },
+  "groups": [
+    {
+      "baseline": {
+        "id": "r01-still-life-baseline",
+        "wall_s": 315.0262,
+        "denoise_s": 306.38,
+        "board_mib": 7287
+      },
+      "combined": {
+        "id": "r01-still-life-combined",
+        "wall_s": 95.058,
+        "denoise_s": 86.05,
+        "board_mib": 7300
+      },
+      "preview": {
+        "id": "r01-still-life-preview",
+        "wall_s": 75.0269,
+        "denoise_s": 66.67,
+        "board_mib": 7298
+      }
+    },
+    {
+      "preview": {
+        "id": "r02-still-life-preview",
+        "wall_s": 76.2481,
+        "denoise_s": 67.89,
+        "board_mib": 7293
+      },
+      "combined": {
+        "id": "r02-still-life-combined",
+        "wall_s": 95.7603,
+        "denoise_s": 87.19,
+        "board_mib": 7313
+      },
+      "baseline": {
+        "id": "r02-still-life-baseline",
+        "wall_s": 320.8318,
+        "denoise_s": 312.53,
+        "board_mib": 7306
+      }
+    },
+    {
+      "combined": {
+        "id": "r01-sign-combined",
+        "wall_s": 94.8897,
+        "denoise_s": 86.33,
+        "board_mib": 7319
+      },
+      "preview": {
+        "id": "r01-sign-preview",
+        "wall_s": 77.3791,
+        "denoise_s": 68.23,
+        "board_mib": 7311
+      },
+      "baseline": {
+        "id": "r01-sign-baseline",
+        "wall_s": 323.3118,
+        "denoise_s": 314.33,
+        "board_mib": 7311
+      }
+    },
+    {
+      "baseline": {
+        "id": "r02-sign-baseline",
+        "wall_s": 322.1414,
+        "denoise_s": 313.47,
+        "board_mib": 7307
+      },
+      "preview": {
+        "id": "r02-sign-preview",
+        "wall_s": 76.4134,
+        "denoise_s": 67.99,
+        "board_mib": 7324
+      },
+      "combined": {
+        "id": "r02-sign-combined",
+        "wall_s": 95.235,
+        "denoise_s": 86.74,
+        "board_mib": 7331
+      }
+    },
+    {
+      "preview": {
+        "id": "r01-landscape-preview",
+        "wall_s": 76.6139,
+        "denoise_s": 67.74,
+        "board_mib": 7330
+      },
+      "baseline": {
+        "id": "r01-landscape-baseline",
+        "wall_s": 324.8171,
+        "denoise_s": 315.91,
+        "board_mib": 7338
+      },
+      "combined": {
+        "id": "r01-landscape-combined",
+        "wall_s": 97.2926,
+        "denoise_s": 87.96,
+        "board_mib": 7327
+      }
+    },
+    {
+      "combined": {
+        "id": "r02-landscape-combined",
+        "wall_s": 96.0318,
+        "denoise_s": 87.03,
+        "board_mib": 7327
+      },
+      "baseline": {
+        "id": "r02-landscape-baseline",
+        "wall_s": 322.6752,
+        "denoise_s": 314.02,
+        "board_mib": 7321
+      },
+      "preview": {
+        "id": "r02-landscape-preview",
+        "wall_s": 76.9353,
+        "denoise_s": 67.87,
+        "board_mib": 7328
+      }
+    }
+  ],
+  "rgb": {
+    "still-life-baseline": "b50a2112b58d3c87ca04f81218e152395b73cfb3a5c81b24f9d6e7a17b7a52cf",
+    "still-life-combined": "2089b4b64214d06a3555ca7415bc9934af00518b9f2160ec756b1f3d36d6da2f",
+    "still-life-preview": "17efd95620f4a349980a38c72b94b14882e5a37cc569800e4faa235a29be7164",
+    "sign-combined": "ffd7ba0ac683d621ff350ca9b765203a1f16077b64968b617336a65c6871b0bc",
+    "sign-preview": "478bab47b2f9e23999fe46f9eed54a22e9d5f0566611bb201f1aef58d75e1d88",
+    "sign-baseline": "6457a85d4af8def76b53820378780ad61e356ca03d4a79c8e4c48b31f4ef389e",
+    "landscape-preview": "bc294ba18409fd8bc1ee08a6ba63a3f35b2426507570517745b535628fd3cb0f",
+    "landscape-baseline": "77a20fc52098aed1e7d1c7501e2579c7f3da21653590a4586b3b1c908b7836fc",
+    "landscape-combined": "5a22c3ec57ae8ca5c1eea346c7b1346935a06b51185ac4fa0743c7a36c8d0387"
+  },
+  "baseline_to_combined": {
+    "ratios": [
+      3.314041953333754,
+      3.3503633551691046,
+      3.4072380880116597,
+      3.3825946343256152,
+      3.3385591504389853,
+      3.360086971190793
+    ],
+    "median": 3.3552251631799486,
+    "wins": 6,
+    "saved_s": 226.7749,
+    "board_delta_mib": 7.5
+  },
+  "baseline_to_preview": {
+    "ratios": [
+      4.198843348185784,
+      4.2077350124134245,
+      4.178283283212134,
+      4.2157710558619295,
+      4.23966277659798,
+      4.194111155737354
+    ],
+    "median": 4.203289180299604,
+    "wins": 6,
+    "saved_s": 245.73395,
+    "board_delta_mib": 3.5
+  },
+  "combined_to_preview": {
+    "ratios": [
+      1.266985574507277,
+      1.2559040815443272,
+      1.2262962479532589,
+      1.246312819479306,
+      1.2699079409872098,
+      1.2482150586271843
+    ],
+    "median": 1.2520595700857557,
+    "wins": 6,
+    "saved_s": 19.304350000000007,
+    "board_delta_mib": -4.5
+  },
+  "complete_rounds_only": {
+    "ratios": [
+      4.198843348185784,
+      4.2077350124134245,
+      4.178283283212134,
+      4.2157710558619295,
+      4.194111155737354
+    ],
+    "median": 4.198843348185784,
+    "wins": 5,
+    "saved_s": 245.72799999999998,
+    "board_delta_mib": 7
+  }
+}
