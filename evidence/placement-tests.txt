@@ -1,0 +1,36 @@
+test_asset_verification_rejects_corruption_and_missing_files (test_benchmark.BenchmarkTests.test_asset_verification_rejects_corruption_and_missing_files) ... ok
+test_controlled_ablation (test_benchmark.BenchmarkTests.test_controlled_ablation) ... ok
+test_dgl_ambiguous_timings_stay_empty (test_benchmark.BenchmarkTests.test_dgl_ambiguous_timings_stay_empty) ... ok
+test_dgl_operator_seconds_and_milliseconds (test_benchmark.BenchmarkTests.test_dgl_operator_seconds_and_milliseconds) ... ok
+test_extract_phases (test_benchmark.BenchmarkTests.test_extract_phases) ... ok
+test_failed_runs_are_counted_but_excluded_from_metrics (test_benchmark.BenchmarkTests.test_failed_runs_are_counted_but_excluded_from_metrics) ... ok
+test_fallback_only_after_capacity_failure (test_benchmark.BenchmarkTests.test_fallback_only_after_capacity_failure) ... ok
+missing-samples: q3, 20 steps, 5 GiB
+  0.01 s | board peak None MiB | No GPU samples during inference
+test_gpu_sample_before_start_is_not_a_workload_measurement (test_benchmark.BenchmarkTests.test_gpu_sample_before_start_is_not_a_workload_measurement) ... ok
+test_png_dimensions_and_truncation (test_benchmark.BenchmarkTests.test_png_dimensions_and_truncation) ... ok
+test_png_rejects_bad_data_crc (test_benchmark.BenchmarkTests.test_png_rejects_bad_data_crc) ... ok
+test_schedule_covers_every_pair_and_rotates_order (test_benchmark.BenchmarkTests.test_schedule_covers_every_pair_and_rotates_order) ... ok
+test_timeout_is_not_a_capacity_exit (test_benchmark.BenchmarkTests.test_timeout_is_not_a_capacity_exit) ... ok
+test_avoid_duplicate_attempt (test_placement.PlacementTests.test_avoid_duplicate_attempt) ... ok
+test_capacity_retry_uses_disk_once (test_placement.PlacementTests.test_capacity_retry_uses_disk_once) ... ok
+test_controlled_options (test_placement.PlacementTests.test_controlled_options) ... ok
+test_no_retry_for_bad_input (test_placement.PlacementTests.test_no_retry_for_bad_input) ... ok
+test_switch_storage_without_changing_low_budget (test_placement.PlacementTests.test_switch_storage_without_changing_low_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.145s
+
+OK
+test_missing_or_out_of_window_samples_are_rejected (test_placement_analysis.PlacementAnalysisTests.test_missing_or_out_of_window_samples_are_rejected) ... ok
+test_missing_pair_is_rejected (test_placement_analysis.PlacementAnalysisTests.test_missing_pair_is_rejected) ... ok
+test_pair_by_order_before_reducing (test_placement_analysis.PlacementAnalysisTests.test_pair_by_order_before_reducing) ... ok
+test_duplicated_run_is_rejected (test_verify_archive.ArchiveTests.test_duplicated_run_is_rejected) ... ok
+test_image_substitution_is_rejected (test_verify_archive.ArchiveTests.test_image_substitution_is_rejected) ... ok
+test_output_path_is_the_only_ignored_retry_argument (test_verify_archive.ArchiveTests.test_output_path_is_the_only_ignored_retry_argument) ... ok
+test_workload_fingerprint_is_required (test_verify_archive.ArchiveTests.test_workload_fingerprint_is_required) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK

@@ -1,0 +1,176 @@
+{
+  "rgb_sha256": "2089b4b64214d06a3555ca7415bc9934af00518b9f2160ec756b1f3d36d6da2f",
+  "batches": {
+    "placement-4aaf34b": {
+      "runs": [
+        {
+          "id": "01-cpu",
+          "mode": "cpu",
+          "wall_s": 69.3735,
+          "sample_s": 55.3,
+          "working_mib": 6414.17578125,
+          "private_mib": 11916.3046875,
+          "board_mib": 7165,
+          "host_n": 333,
+          "gpu_n": 331
+        },
+        {
+          "id": "02-disk",
+          "mode": "disk",
+          "wall_s": 104.08636,
+          "sample_s": 94.41,
+          "working_mib": 1682.3203125,
+          "private_mib": 5778.8203125,
+          "board_mib": 7203,
+          "host_n": 499,
+          "gpu_n": 497
+        },
+        {
+          "id": "03-disk",
+          "mode": "disk",
+          "wall_s": 106.90958,
+          "sample_s": 95.14,
+          "working_mib": 1922.6015625,
+          "private_mib": 5779.69921875,
+          "board_mib": 7382,
+          "host_n": 514,
+          "gpu_n": 513
+        },
+        {
+          "id": "04-cpu",
+          "mode": "cpu",
+          "wall_s": 75.81386,
+          "sample_s": 64.11,
+          "working_mib": 6360.44921875,
+          "private_mib": 11760.5703125,
+          "board_mib": 7523,
+          "host_n": 365,
+          "gpu_n": 363
+        }
+      ],
+      "speedups": [
+        1.5003763684980576,
+        1.4101587757172633
+      ],
+      "median_speedup": 1.4552675721076604,
+      "wall_s_saved": 32.904289999999996,
+      "sample_s_saved": 35.07,
+      "working_delta_mib": 4584.8515625,
+      "board_delta_mib": 51.5
+    },
+    "mixed-4aaf34b": {
+      "runs": [
+        {
+          "id": "01-mixed",
+          "mode": "mixed",
+          "wall_s": 62.93936,
+          "sample_s": 53.17,
+          "working_mib": 4748.140625,
+          "private_mib": 10284.16796875,
+          "board_mib": 7025,
+          "host_n": 305,
+          "gpu_n": 304
+        },
+        {
+          "id": "02-disk",
+          "mode": "disk",
+          "wall_s": 103.36163,
+          "sample_s": 93.86,
+          "working_mib": 1722.04296875,
+          "private_mib": 5778.453125,
+          "board_mib": 7052,
+          "host_n": 497,
+          "gpu_n": 499
+        },
+        {
+          "id": "03-disk",
+          "mode": "disk",
+          "wall_s": 100.35586,
+          "sample_s": 90.06,
+          "working_mib": 1907.59765625,
+          "private_mib": 5779.24609375,
+          "board_mib": 7230,
+          "host_n": 483,
+          "gpu_n": 483
+        },
+        {
+          "id": "04-mixed",
+          "mode": "mixed",
+          "wall_s": 60.23449,
+          "sample_s": 50.5,
+          "working_mib": 5203.74609375,
+          "private_mib": 10640.453125,
+          "board_mib": 6953,
+          "host_n": 291,
+          "gpu_n": 289
+        }
+      ],
+      "speedups": [
+        1.642241516278526,
+        1.6660863236328556
+      ],
+      "median_speedup": 1.6541639199556908,
+      "wall_s_saved": 40.271820000000005,
+      "sample_s_saved": 40.125,
+      "working_delta_mib": 3161.123046875,
+      "board_delta_mib": -152.0
+    },
+    "mixed-vs-cpu-4aaf34b": {
+      "runs": [
+        {
+          "id": "01-mixed",
+          "mode": "mixed",
+          "wall_s": 64.77534,
+          "sample_s": 55.0,
+          "working_mib": 4328.1484375,
+          "private_mib": 9096.8828125,
+          "board_mib": 7326,
+          "host_n": 313,
+          "gpu_n": 312
+        },
+        {
+          "id": "02-cpu",
+          "mode": "cpu",
+          "wall_s": 64.13126,
+          "sample_s": 53.63,
+          "working_mib": 4437.125,
+          "private_mib": 8986.734375,
+          "board_mib": 7213,
+          "host_n": 310,
+          "gpu_n": 308
+        },
+        {
+          "id": "03-cpu",
+          "mode": "cpu",
+          "wall_s": 70.96671,
+          "sample_s": 60.61,
+          "working_mib": 4117.6484375,
+          "private_mib": 8660.5625,
+          "board_mib": 7620,
+          "host_n": 343,
+          "gpu_n": 341
+        },
+        {
+          "id": "04-mixed",
+          "mode": "mixed",
+          "wall_s": 69.3209,
+          "sample_s": 58.64,
+          "working_mib": 3792.453125,
+          "private_mib": 7900.35546875,
+          "board_mib": 7380,
+          "host_n": 334,
+          "gpu_n": 330
+        }
+      ],
+      "speedups": [
+        0.9900567098528544,
+        1.0237419017929659
+      ],
+      "median_speedup": 1.00689930582291,
+      "wall_s_saved": 0.5008650000000046,
+      "sample_s_saved": 0.3000000000000007,
+      "working_delta_mib": -217.0859375,
+      "board_delta_mib": -63.5
+    }
+  }
+}

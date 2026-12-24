@@ -1,0 +1,12 @@
+{
+  "order": [
+    "mixed",
+    "cpu",
+    "cpu",
+    "mixed"
+  ],
+  "target_interval_ms": 200,
+  "psutil": "7.2.2",
+  "suite_sha256": "69b482526d99c4717879472cb9cb29fb358635e23ddc27efe458536525ab9e99",
+  "cli_sha256": "c13dfafa22c70f69a94744439c2fb90090de9f800f4511631585c61c01492f16"
+}
